@@ -8,13 +8,25 @@ const COT_KEY = 'market:cot:v1';
 // Retention does not refresh fetchedAt or the CFTC report date.
 const COT_TTL = 1209600;
 
-const FINANCIAL_INSTRUMENTS = [
+// CME currency futures are quoted in USD per unit of the foreign currency, so a
+// net-long position is long that currency against the dollar. The FX labels
+// added below name the pair in that direction (CAD/USD, not USD/CAD) so the sign
+// of netPct reads the right way round. Patterns are anchored with ^ so the
+// cross-rate contracts (e.g. "EURO FX/BRITISH POUND XRATE") never match.
+export const FINANCIAL_INSTRUMENTS = [
   { name: 'S&P 500 E-Mini',    code: 'ES', pattern: /E-MINI S&P 500 - CHICAGO/i },
   { name: 'Nasdaq 100 E-Mini', code: 'NQ', pattern: /^NASDAQ MINI - CHICAGO/i },
   { name: '10-Year T-Note',    code: 'ZN', pattern: /^UST 10Y NOTE - CHICAGO/i },
   { name: '2-Year T-Note',     code: 'ZT', pattern: /^UST 2Y NOTE - CHICAGO/i },
   { name: 'EUR/USD',           code: 'EC', pattern: /EURO FX - CHICAGO/i },
   { name: 'USD/JPY',           code: 'JY', pattern: /JAPANESE YEN - CHICAGO/i },
+  { name: 'GBP/USD',           code: 'BP', pattern: /^BRITISH POUND - CHICAGO/i },
+  { name: 'AUD/USD',           code: 'AD', pattern: /^AUSTRALIAN DOLLAR - CHICAGO/i },
+  { name: 'NZD/USD',           code: 'NE', pattern: /^NZ DOLLAR - CHICAGO/i },
+  { name: 'CAD/USD',           code: 'CD', pattern: /^CANADIAN DOLLAR - CHICAGO/i },
+  { name: 'CHF/USD',           code: 'SF', pattern: /^SWISS FRANC - CHICAGO/i },
+  { name: 'MXN/USD',           code: 'MP', pattern: /^MEXICAN PESO - CHICAGO/i },
+  { name: 'US Dollar Index',   code: 'DX', pattern: /^USD INDEX - ICE/i },
 ];
 
 const COMMODITY_INSTRUMENTS = [
